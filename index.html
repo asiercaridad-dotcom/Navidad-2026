@@ -26,22 +26,18 @@
     height: 100dvh;
     overflow: hidden;
     background: #050c13;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     touch-action: manipulation;
   }
 
+  /* Adaptación total al viewport real (iPhone vertical/horizontal, PC y Mac) */
   #app-frame {
     position: relative;
-    width: 100%;
-    height: 100%;
-    max-width: 540px;
-    max-height: 100dvh;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
     overflow: hidden;
     background: var(--bg-dark);
-    box-shadow: 0 0 60px rgba(0, 0, 0, 0.75);
   }
 
   .screen {
@@ -54,42 +50,6 @@
   }
   .screen.active { display: flex; }
 
-  /* PANTALLA DE CARGA MANUAL */
-  #loader-screen {
-    background: radial-gradient(circle at top, #183247, #07131d);
-    color: var(--text-light);
-    padding: 24px;
-    text-align: center;
-    z-index: 100;
-  }
-  #loader-screen h2 { color: var(--gold); margin: 0 0 8px; font-size: 1.35rem; }
-  #loader-screen p { font-size: 0.92rem; opacity: 0.92; max-width: 360px; margin: 0 auto 12px; }
-  #diag-msg {
-    font-size: 0.8rem; color: #fecaca;
-    background: rgba(0, 0, 0, 0.35);
-    padding: 8px 12px; border-radius: 8px;
-    max-width: 360px; width: 100%; margin-bottom: 12px;
-    word-break: break-word; display: none;
-  }
-  .file-list { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 320px; margin: 12px 0 18px; }
-  .file-btn {
-    position: relative; overflow: hidden;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(245, 211, 128, 0.45);
-    color: var(--text-light);
-    padding: 12px 16px; border-radius: 12px;
-    font-size: 0.95rem; font-weight: 600;
-    display: flex; justify-content: space-between; align-items: center;
-  }
-  .file-btn.ok { border-color: #4ade80; background: rgba(74, 222, 128, 0.15); }
-  .file-btn input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 100px; }
-  #btn-start-manual {
-    background: linear-gradient(135deg, #c9343a, #8f1d22);
-    color: white; border: none; padding: 14px 28px; border-radius: 999px;
-    font-size: 1rem; font-weight: 700;
-  }
-  #btn-start-manual:disabled { opacity: 0.4; }
-
   /* ESCENA 1 */
   #scene1 {
     background: radial-gradient(ellipse at 50% 35%, #19354f 0%, #0d1f30 55%, #060f18 100%);
@@ -100,14 +60,14 @@
   #scene1-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .continue-btn {
     position: absolute;
-    bottom: max(34px, env(safe-area-inset-bottom) + 20px);
+    bottom: max(28px, env(safe-area-inset-bottom) + 16px);
     z-index: 25;
     background: rgba(15, 28, 42, 0.78);
     border: 1.5px solid rgba(245, 211, 128, 0.82);
     color: var(--gold);
-    padding: 14px 26px;
+    padding: 13px 26px;
     border-radius: 999px;
-    font-size: 1rem;
+    font-size: clamp(0.92rem, 2.2vw, 1.08rem);
     font-weight: 600;
     letter-spacing: 0.3px;
     backdrop-filter: blur(8px);
@@ -138,14 +98,14 @@
   /* Letrero neón superior interactivo */
   #neon-banner {
     position: absolute;
-    top: max(16px, env(safe-area-inset-top) + 8px);
+    top: max(14px, env(safe-area-inset-top) + 8px);
     left: 50%;
     transform: translateX(-50%);
     z-index: 22;
-    width: min(92%, 480px);
+    width: min(92vw, 760px);
     text-align: center;
     cursor: pointer;
-    padding: 8px 14px;
+    padding: 8px 16px;
     border-radius: 16px;
     background: rgba(8, 13, 22, 0.42);
     backdrop-filter: blur(4px);
@@ -155,7 +115,7 @@
   }
   #neon-banner:active { transform: translateX(-50%) scale(0.96); }
   .neon-text {
-    font-size: clamp(1.02rem, 4.6vw, 1.65rem);
+    font-size: clamp(1rem, 3.6vw, 2rem);
     font-weight: 800;
     letter-spacing: 0.06em;
     color: #fff6fa;
@@ -169,7 +129,7 @@
   .neon-sub {
     display: block;
     margin-top: 2px;
-    font-size: clamp(0.95rem, 4.2vw, 1.45rem);
+    font-size: clamp(0.92rem, 3.1vw, 1.65rem);
     color: #fffdf2;
     text-shadow:
       0 0 6px #fff,
@@ -183,7 +143,7 @@
     52% { opacity: 1; filter: brightness(1.12); }
   }
 
-  /* Personas por encima de la ventana para que tocarlas nunca dispare el Grinch */
+  /* Personas con z-index alto */
   .person {
     position: absolute;
     transform-origin: 50% 100%;
@@ -295,7 +255,7 @@
 
   #scene2-hint {
     position: absolute;
-    bottom: max(24px, env(safe-area-inset-bottom) + 12px);
+    bottom: max(20px, env(safe-area-inset-bottom) + 12px);
     left: 50%;
     transform: translateX(-50%);
     background: rgba(10, 18, 28, 0.78);
@@ -303,7 +263,7 @@
     border: 1px solid rgba(245, 211, 128, 0.55);
     padding: 10px 20px;
     border-radius: 999px;
-    font-size: 0.92rem;
+    font-size: clamp(0.85rem, 2.2vw, 1rem);
     font-weight: 600;
     z-index: 16;
     backdrop-filter: blur(6px);
@@ -315,7 +275,7 @@
   }
   #scene2-hint.visible { opacity: 1; }
 
-  /* SUSTO DEL GRINCH */
+  /* SUSTO DEL GRINCH sobre fondo.png */
   #grinch-jumpscare {
     position: absolute;
     inset: 0;
@@ -323,66 +283,75 @@
     display: none;
     align-items: center;
     justify-content: center;
-    background: #071908;
+    padding: max(18px, env(safe-area-inset-top)) 14px max(22px, env(safe-area-inset-bottom));
+    background: transparent;
     overflow: hidden;
   }
   #grinch-jumpscare.active {
     display: flex;
-    animation: grinchFlash 0.14s infinite alternate, grinchShake 0.08s infinite;
+    animation: grinchShake 0.08s infinite, flashRed 0.16s infinite alternate;
   }
-  #grinch-canvas {
+  #grinch-bg-copy {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    transform: scale(1.18);
+    object-fit: cover;
+    pointer-events: none;
+    z-index: 0;
   }
-  @keyframes grinchFlash {
-    from { background: #09240b; }
-    to { background: #4a0d16; }
+  #grinch-img {
+    position: relative;
+    z-index: 1;
+    max-width: 96%;
+    max-height: 92%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transform-origin: center center;
+    animation: grinchPop 0.24s cubic-bezier(0.18, 1.35, 0.35, 1) forwards;
+  }
+  @keyframes grinchPop {
+    0% { transform: scale(0.55); opacity: 0; }
+    100% { transform: scale(1.03); opacity: 1; }
+  }
+  @keyframes flashRed {
+    0% { filter: contrast(1.08) brightness(1); }
+    100% { filter: contrast(1.25) brightness(1.16) drop-shadow(0 0 22px #e11d48); }
   }
   @keyframes grinchShake {
-    0% { transform: translate(-7px, 4px) rotate(-1.5deg); }
-    50% { transform: translate(7px, -5px) rotate(1.5deg); }
-    100% { transform: translate(-4px, -3px) rotate(-1deg); }
+    0% { transform: translate(-5px, 4px) rotate(-1.2deg); }
+    50% { transform: translate(5px, -4px) rotate(1.2deg); }
+    100% { transform: translate(-3px, -3px) rotate(-0.8deg); }
   }
 
+  /* PANTALLA TRAS SUSTO */
   #closed-screen {
     z-index: 150;
-    background: #050b10;
-    color: #cbd5e1;
+    background: #04090e;
+    color: #e2e8f0;
     text-align: center;
     padding: 28px;
     gap: 14px;
   }
+  #closed-screen h3 { color: #22c55e; margin: 0; font-size: 1.45rem; }
   #closed-screen button {
-    background: #1e293b;
-    color: #f8fafc;
-    border: 1px solid #475569;
-    padding: 12px 22px;
+    background: #152418;
+    color: #4ade80;
+    border: 1px solid #22c55e;
+    padding: 12px 24px;
     border-radius: 999px;
     font-size: 0.95rem;
     font-weight: 600;
+    margin-top: 10px;
   }
 </style>
 </head>
 <body>
 <div id="app-frame">
 
-  <!-- PANTALLA DE SELECCIÓN MANUAL -->
-  <div id="loader-screen" class="screen active">
-    <h2>Cargando felicitación…</h2>
-    <p>Si algún archivo no carga automáticamente desde la carpeta, selecciónalo aquí:</p>
-    <div id="diag-msg"></div>
-    <div class="file-list">
-      <label class="file-btn" id="lbl-fondo"><span>fondo.png</span><span class="st">Falta</span><input type="file" accept="image/*" data-key="fondo"></label>
-      <label class="file-btn" id="lbl-el"><span>el.png</span><span class="st">Falta</span><input type="file" accept="image/*" data-key="el"></label>
-      <label class="file-btn" id="lbl-ella"><span>ella.png</span><span class="st">Falta</span><input type="file" accept="image/*" data-key="ella"></label>
-      <label class="file-btn" id="lbl-cancion"><span>cancion.mp3</span><span class="st">Falta</span><input type="file" accept="audio/*" data-key="cancion"></label>
-    </div>
-    <button id="btn-start-manual" disabled>Continuar</button>
-  </div>
-
   <!-- ESCENA 1 -->
-  <div id="scene1" class="screen">
+  <div id="scene1" class="screen active">
     <canvas id="scene1-canvas"></canvas>
     <button id="btn-continue" class="continue-btn">Toca la pantalla para continuar</button>
   </div>
@@ -437,14 +406,16 @@
     <div id="scene2-hint">Toca algo de la escena</div>
   </div>
 
-  <!-- SUSTO DEL GRINCH -->
+  <!-- SUSTO DEL GRINCH sobre fondo.png -->
   <div id="grinch-jumpscare">
-    <canvas id="grinch-canvas"></canvas>
+    <img id="grinch-bg-copy" alt="">
+    <img id="grinch-img" src="grinch.png" alt="Susto del Grinch">
   </div>
 
-  <!-- FALLBACK SI EL NAVEGADOR BLOQUEA window.close() -->
+  <!-- PANTALLA FINAL -->
   <div id="closed-screen" class="screen">
-    <p>¡El Grinch ha cerrado la fiesta!</p>
+    <h3>¡El Grinch se ha llevado la Navidad!</h3>
+    <p>Ha cerrado la aplicación.</p>
     <button id="btn-reopen">Volver a empezar</button>
   </div>
 
@@ -454,15 +425,8 @@
 
 <script>
 (() => {
-  const diagEl = document.getElementById('diag-msg');
-  function showDiag(msg) {
-    diagEl.style.display = 'block';
-    diagEl.textContent = msg;
-  }
-  window.addEventListener('error', (e) => showDiag('Error: ' + (e.message || 'desconocido')));
-
   const LAYOUT = {
-    window: { x: 0.545, y: 0.300, w: 0.145, h: 0.215 },
+    window: { x: 0.548, y: 0.300, w: 0.140, h: 0.205 },
     fire:   { x: 0.105, y: 0.565, w: 0.115, h: 0.165 },
     tree:   { x: 0.675, y: 0.215, w: 0.310, h: 0.440 },
     sock1:  { x: 0.052, y: 0.432, w: 0.088, h: 0.142 },
@@ -485,6 +449,7 @@
   const appFrame = document.getElementById('app-frame');
   const assets = { fondo: null, el: null, ella: null, cancion: null };
   const bgImg = document.getElementById('bg-img');
+  const grinchBgCopy = document.getElementById('grinch-bg-copy');
   const song = document.getElementById('song');
   const elCanvas = document.getElementById('el-canvas');
   const ellaCanvas = document.getElementById('ella-canvas');
@@ -494,13 +459,13 @@
   const fxCanvas = document.getElementById('fx-canvas');
   const fxCtx = fxCanvas.getContext('2d');
 
-  let currentScene = 0;
-  let started = false;
+  let currentScene = 1;
   let isSinging = false;
   let fireBoostUntil = 0;
   let treeLightsUntil = 0;
   let bannerAlt = false;
   let jumpscareTriggered = false;
+  let scene1ResizeFn = null;
 
   function loadImage(src) {
     return new Promise((res, rej) => {
@@ -510,63 +475,21 @@
       img.src = src;
     });
   }
-  function checkAudio(src) {
-    return new Promise((res) => {
-      const a = new Audio();
-      const timer = setTimeout(() => res(null), 2500);
-      const done = (val) => { clearTimeout(timer); res(val); };
-      a.oncanplaythrough = () => done(src);
-      a.onloadedmetadata = () => done(src);
-      a.onerror = () => done(null);
-      a.src = src;
-      a.load();
-    });
+
+  async function loadAllAssets() {
+    try {
+      assets.fondo = await loadImage('fondo.png');
+      assets.el = await loadImage('el.png');
+      assets.ella = await loadImage('ella.png');
+      assets.cancion = 'cancion.mp3';
+
+      bgImg.src = assets.fondo.src;
+      grinchBgCopy.src = assets.fondo.src;
+      song.src = assets.cancion;
+      removeChromaGreen(assets.el, elCanvas);
+      removeChromaGreen(assets.ella, ellaCanvas);
+    } catch (_) {}
   }
-
-  async function tryAutoLoad() {
-    const missing = [];
-    await Promise.all([
-      loadImage('fondo.png').then(i => assets.fondo = i).catch(() => missing.push('fondo.png')),
-      loadImage('el.png').then(i => assets.el = i).catch(() => missing.push('el.png')),
-      loadImage('ella.png').then(i => assets.ella = i).catch(() => missing.push('ella.png')),
-      checkAudio('cancion.mp3').then(u => { if (u) assets.cancion = u; else missing.push('cancion.mp3'); })
-    ]);
-    updateLoaderUI();
-    if (missing.length === 0) {
-      initApp();
-    } else if (location.protocol === 'file:') {
-      showDiag('En file:// el navegador puede bloquear la carga automática. Selecciona los archivos o usa un servidor local.');
-    } else {
-      showDiag('Faltan por cargar: ' + missing.join(', '));
-    }
-  }
-
-  function updateLoaderUI() {
-    ['fondo','el','ella','cancion'].forEach(k => {
-      const lbl = document.getElementById('lbl-' + k);
-      const st = lbl.querySelector('.st');
-      if (assets[k]) { lbl.classList.add('ok'); st.textContent = 'Listo ✓'; }
-    });
-    document.getElementById('btn-start-manual').disabled =
-      !(assets.fondo && assets.el && assets.ella && assets.cancion);
-  }
-
-  document.querySelectorAll('#loader-screen input[type="file"]').forEach(inp => {
-    inp.addEventListener('change', async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const key = inp.dataset.key;
-      const url = URL.createObjectURL(file);
-      if (key === 'cancion') assets.cancion = url;
-      else assets[key] = await loadImage(url);
-      updateLoaderUI();
-    });
-  });
-
-  document.getElementById('btn-start-manual').addEventListener('click', () => {
-    unlockAudio();
-    initApp();
-  });
 
   function removeChromaGreen(img, targetCanvas) {
     const w = img.naturalWidth || img.width;
@@ -594,9 +517,7 @@
         }
       }
       ctx.putImageData(imgData, 0, 0);
-    } catch (err) {
-      showDiag('Aviso croma: ' + err.message);
-    }
+    } catch (_) {}
   }
 
   let audioCtx = null, fireGain = null, fireMaster = null;
@@ -656,35 +577,27 @@
       const t = audioCtx.currentTime;
       const osc1 = audioCtx.createOscillator();
       const osc2 = audioCtx.createOscillator();
+      const osc3 = audioCtx.createOscillator();
       const g = audioCtx.createGain();
       osc1.type = 'sawtooth';
       osc2.type = 'square';
-      osc1.frequency.setValueAtTime(920, t);
-      osc1.frequency.exponentialRampToValueAtTime(210, t + 0.85);
-      osc2.frequency.setValueAtTime(1380, t);
-      osc2.frequency.exponentialRampToValueAtTime(340, t + 0.85);
-      g.gain.setValueAtTime(0.32, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.95);
-      osc1.connect(g); osc2.connect(g); g.connect(audioCtx.destination);
-      osc1.start(t); osc2.start(t);
-      osc1.stop(t + 0.95); osc2.stop(t + 0.95);
+      osc3.type = 'triangle';
+      osc1.frequency.setValueAtTime(1050, t);
+      osc1.frequency.exponentialRampToValueAtTime(180, t + 0.95);
+      osc2.frequency.setValueAtTime(1550, t);
+      osc2.frequency.exponentialRampToValueAtTime(290, t + 0.95);
+      osc3.frequency.setValueAtTime(90, t);
+      osc3.frequency.exponentialRampToValueAtTime(45, t + 0.95);
+      g.gain.setValueAtTime(0.42, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 1.1);
+      osc1.connect(g); osc2.connect(g); osc3.connect(g);
+      g.connect(audioCtx.destination);
+      osc1.start(t); osc2.start(t); osc3.start(t);
+      osc1.stop(t + 1.1); osc2.stop(t + 1.1); osc3.stop(t + 1.1);
     } catch (_) {}
   }
 
-  function initApp() {
-    if (started) return;
-    started = true;
-    bgImg.src = assets.fondo.src;
-    song.src = assets.cancion;
-    removeChromaGreen(assets.el, elCanvas);
-    removeChromaGreen(assets.ella, ellaCanvas);
-
-    document.getElementById('loader-screen').classList.remove('active');
-    document.getElementById('scene1').classList.add('active');
-    currentScene = 1;
-    startScene1();
-  }
-
+  // ESCENA 1
   function startScene1() {
     const canvas = document.getElementById('scene1-canvas');
     const ctx = canvas.getContext('2d');
@@ -706,8 +619,8 @@
       canvas.width = W * DPR; canvas.height = H * DPR;
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     }
+    scene1ResizeFn = resize;
     resize();
-    window.addEventListener('resize', resize);
 
     function drawText(text, fs, yCenter, alpha = 1) {
       ctx.save();
@@ -734,7 +647,7 @@
       const off = document.createElement('canvas');
       off.width = W; off.height = H;
       const octx = off.getContext('2d');
-      const fs = Math.min(Math.max(W * 0.095, 30), 54);
+      const fs = Math.min(Math.max(Math.min(W, H) * 0.095, 28), 62);
       octx.font = `800 ${fs}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
       octx.textAlign = 'center'; octx.textBaseline = 'middle'; octx.fillStyle = '#fff';
       const words = 'ZORIONAK ETA URTE BERRI ON 2027'.split(' '), lines = [];
@@ -778,8 +691,11 @@
         ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
       }
 
+      const fsIntro = Math.min(Math.max(Math.min(W, H) * 0.095, 28), 62);
+      const fsFinal = Math.min(Math.max(Math.min(W, H) * 0.125, 34), 78);
+
       if (phase === 'intro') {
-        drawText('ZORIONAK ETA URTE BERRI ON 2027', Math.min(Math.max(W * 0.095, 30), 54), H * 0.44, Math.min(1, elapsed / 0.6));
+        drawText('ZORIONAK ETA URTE BERRI ON 2027', fsIntro, H * 0.44, Math.min(1, elapsed / 0.6));
         if (elapsed >= 3.0) { phase = 'explode'; createExplosion(); }
       } else {
         const expElapsed = elapsed - 3.0;
@@ -791,7 +707,7 @@
           }
         }
         if (expElapsed > 0.65) {
-          drawText('FELICES FIESTAS', Math.min(Math.max(W * 0.125, 38), 68), H * 0.44, Math.min(1, (expElapsed - 0.65) / 0.95));
+          drawText('FELICES FIESTAS', fsFinal, H * 0.44, Math.min(1, (expElapsed - 0.65) / 0.95));
         }
       }
       requestAnimationFrame(loop);
@@ -842,7 +758,13 @@
       dom.style.height = (cfg.h * 100) + '%';
     }
   }
-  window.addEventListener('resize', () => { if (currentScene === 2) layoutSceneMap(); });
+
+  function handleViewportChange() {
+    if (currentScene === 1 && scene1ResizeFn) scene1ResizeFn();
+    if (currentScene === 2) layoutSceneMap();
+  }
+  window.addEventListener('resize', handleViewportChange);
+  window.addEventListener('orientationchange', () => setTimeout(handleViewportChange, 120));
 
   // Alternar letrero superior
   const neonBanner = document.getElementById('neon-banner');
@@ -857,78 +779,81 @@
     }
   });
 
-  // Susto del Grinch al tocar la ventana
-  function drawGrinch() {
-    const gc = document.getElementById('grinch-canvas');
-    const w = appFrame.clientWidth || 420;
-    const h = appFrame.clientHeight || 780;
-    gc.width = w; gc.height = h;
-    const ctx = gc.getContext('2d');
-    ctx.clearRect(0, 0, w, h);
-
-    const cx = w * 0.5, cy = h * 0.54;
-    ctx.fillStyle = '#4ea822';
-    ctx.beginPath();
-    ctx.ellipse(cx, cy, w * 0.34, h * 0.36, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.strokeStyle = '#1f4d0c';
-    ctx.lineWidth = Math.max(10, w * 0.035);
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(cx - w * 0.25, cy - h * 0.14);
-    ctx.lineTo(cx - w * 0.04, cy - h * 0.03);
-    ctx.moveTo(cx + w * 0.25, cy - h * 0.14);
-    ctx.lineTo(cx + w * 0.04, cy - h * 0.03);
-    ctx.stroke();
-
-    [-1, 1].forEach((dir) => {
-      const ex = cx + dir * w * 0.125;
-      const ey = cy - h * 0.02;
-      ctx.fillStyle = '#fef08a';
-      ctx.beginPath();
-      ctx.ellipse(ex, ey, w * 0.075, h * 0.042, dir * -0.15, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#dc2626';
-      ctx.lineWidth = 3;
-      ctx.stroke();
-      ctx.fillStyle = '#090d08';
-      ctx.beginPath();
-      ctx.arc(ex + dir * 4, ey, w * 0.022, 0, Math.PI * 2);
-      ctx.fill();
-    });
-
-    ctx.fillStyle = '#2b060c';
-    ctx.beginPath();
-    ctx.ellipse(cx, cy + h * 0.16, w * 0.22, h * 0.11, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#f8fafc';
-    for (let i = -4; i <= 4; i++) {
-      const tx = cx + i * (w * 0.042);
-      ctx.beginPath();
-      ctx.moveTo(tx - 8, cy + h * 0.065);
-      ctx.lineTo(tx + 8, cy + h * 0.065);
-      ctx.lineTo(tx, cy + h * 0.125);
-      ctx.closePath();
-      ctx.fill();
-    }
-  }
-
+  // SUSTO DEL GRINCH: Descomposición de la escena y aparición sobre fondo.png
   document.getElementById('window-zone').addEventListener('click', () => {
     if (jumpscareTriggered) return;
     jumpscareTriggered = true;
     song.pause();
-    drawGrinch();
-    const js = document.getElementById('grinch-jumpscare');
-    js.classList.add('active');
+
+    if (assets.fondo) grinchBgCopy.src = assets.fondo.src;
+
+    const W = fxCanvas.width, H = fxCanvas.height;
+    const cols = 8, rows = 12;
+    const chunkW = W / cols, chunkH = H / rows;
+    const pieces = [];
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        pieces.push({
+          sx: c * chunkW, sy: r * chunkH,
+          x: c * chunkW, y: r * chunkH,
+          vx: (Math.random() - 0.5) * 450,
+          vy: (Math.random() - 0.4) * 550,
+          rot: (Math.random() - 0.5) * 5,
+          vrot: (Math.random() - 0.5) * 8,
+          alpha: 1
+        });
+      }
+    }
+
     playGrinchScareSound();
 
+    let decompTime = performance.now();
+    function animateDecomp() {
+      const now = performance.now();
+      const dt = Math.min((now - decompTime) / 1000, 0.05);
+      decompTime = now;
+
+      fxCtx.clearRect(0, 0, W, H);
+      let alive = false;
+
+      pieces.forEach(p => {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 350 * dt;
+        p.rot += p.vrot * dt;
+        p.alpha -= dt * 1.5;
+
+        if (p.alpha > 0) {
+          alive = true;
+          fxCtx.save();
+          fxCtx.globalAlpha = Math.max(0, p.alpha);
+          fxCtx.translate(p.x + chunkW / 2, p.y + chunkH / 2);
+          fxCtx.rotate(p.rot);
+          try {
+            fxCtx.drawImage(assets.fondo, p.sx, p.sy, chunkW, chunkH, -chunkW / 2, -chunkH / 2, chunkW, chunkH);
+          } catch (_) {}
+          fxCtx.restore();
+        }
+      });
+
+      if (alive) {
+        requestAnimationFrame(animateDecomp);
+      }
+    }
+    requestAnimationFrame(animateDecomp);
+
     setTimeout(() => {
-      try { window.close(); } catch (_) {}
-      js.classList.remove('active');
-      document.getElementById('scene2').classList.remove('active');
-      document.getElementById('closed-screen').classList.add('active');
-    }, 1250);
+      const js = document.getElementById('grinch-jumpscare');
+      js.classList.add('active');
+
+      setTimeout(() => {
+        try { window.close(); } catch (_) {}
+        js.classList.remove('active');
+        document.getElementById('scene2').classList.remove('active');
+        document.getElementById('closed-screen').classList.add('active');
+      }, 1400);
+    }, 150);
   });
 
   document.getElementById('btn-reopen').addEventListener('click', () => {
@@ -1056,7 +981,9 @@
     requestAnimationFrame(frame);
   }
 
-  tryAutoLoad();
+  loadAllAssets().then(() => {
+    startScene1();
+  });
 })();
 </script>
 </body>
